@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rencana Pembelajaran Mendalam Berbasis Cinta</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    body {
+      box-sizing: border-box;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    
+    @keyframes bounce-click {
+      0% { transform: scale(1); }
+      50% { transform: scale(0.95); }
+      100% { transform: scale(1); }
+    }
+    
+    .nav-btn {
+      background: linear-gradient(135deg, #3b82f6 0%, #10b981 100%);
+      transition: all 0.3s ease;
+    }
+    
+    .nav-btn:hover {
+      box-shadow: 0 0 20px rgba(59, 130, 246, 0.5), 0 0 40px rgba(16, 185, 129, 0.3);
+      transform: translateY(-2px);
+    }
+    
+    .nav-btn:active {
+      animation: bounce-click 0.2s ease;
+    }
+    
+    .nav-btn.active {
+      box-shadow: 0 0 25px rgba(59, 130, 246, 0.6), 0 0 50px rgba(16, 185, 129, 0.4);
+      background: linear-gradient(135deg, #2563eb 0%, #059669 100%);
+    }
+    
+    .gradient-bg {
+      background: linear-gradient(135deg, #f0f9ff 0%, #ecfdf5 100%);
+    }
+    
+    .card-shadow {
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    }
+    
+    .print-content {
+      display: none;
+    }
+    
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      .print-content {
+        display: block !important;
+      }
+      body {
+        background: white !important;
+      }
+    }
+    
+    select, input, textarea {
+      transition: all 0.2s ease;
+    }
+    
+    select:focus, input:focus, textarea:focus {
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full gradient-bg"><!-- Login Page -->
+  <div id="loginPage" class="h-full flex items-center justify-center p-4">
+   <div class="bg-white rounded-2xl card-shadow p-8 w-full max-w-md">
+    <div class="text-center mb-8"><img src="https://iili.io/ftWlUPe.png" alt="Logo Sekolah" class="w-24 h-24 mx-auto mb-4 object-contain" loading="lazy" onerror="this.style.background='linear-gradient(135deg, #3b82f6, #10b981)'; this.style.borderRadius='50%'; this.alt='Logo';">
+     <h1 class="text-2xl font-bold bg-gradient-to-r from-blue-600 to-green-500 bg-clip-text text-transparent">Rencana Pembelajaran</h1>
+     <p class="text-gray-500 text-sm mt-1">Mendalam Berbasis Cinta</p>
+    </div>
+    <form id="loginForm" class="space-y-4">
+     <div><label for="username" class="block text-sm font-medium text-gray-700 mb-1">Username</label> <input type="text" id="username" class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:border-blue-500" placeholder="Masukkan username">
+     </div>
+     <div><label for="password" class="block text-sm font-medium text-gray-700 mb-1">Password</label> <input type="password" id="password" class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:border-blue-500" placeholder="Masukkan password">
+     </div>
+     <p id="loginError" class="text-red-500 text-sm hidden">Username atau password salah!</p><button type="submit" class="w-full nav-btn text-white font-semibold py-3 rounded-xl"> Masuk </button>
+    </form>
+   </div>
+  </div><!-- Dashboard -->
+  <div id="dashboard" class="h-full hidden">
+   <div class="flex h-full"><!-- Sidebar -->
+    <aside class="w-64 bg-white card-shadow p-4 flex flex-col no-print" style="min-height: 100%;">
+     <div class="text-center mb-6 pt-2"><img src="https://iili.io/ftWlUPe.png" alt="Logo" class="w-16 h-16 mx-auto mb-2 object-contain" loading="lazy" onerror="this.style.background='linear-gradient(135deg, #3b82f6, #10b981)'; this.style.borderRadius='50%';">
+      <h2 class="text-sm font-bold text-gray-800 leading-tight" id="appTitle">Rencana Pembelajaran Mendalam Berbasis Cinta</h2>
+     </div>
+     <nav class="flex-1 space-y-2"><button onclick="showMenu('identitas')" class="nav-btn w-full text-white text-left px-4 py-3 rounded-xl flex items-center gap-3 text-sm font-medium" id="btn-identitas"> <span>📋</span> Identitas </button> <button onclick="showMenu('identifikasi')" class="nav-btn w-full text-white text-left px-4 py-3 rounded-xl flex items-center gap-3 text-sm font-medium" id="btn-identifikasi"> <span>🔍</span> Identifikasi </button> <button onclick="showMenu('desain')" class="nav-btn w-full text-white text-left px-4 py-3 rounded-xl flex items-center gap-3 text-sm font-medium" id="btn-desain"> <span>📐</span> Desain Pembelajaran </button> <button onclick="showMenu('pengalaman')" class="nav-btn w-full text-white text-left px-4 py-3 rounded-xl flex items-center gap-3 text-sm font-medium" id="btn-pengalaman"> <span>💡</span> Pengalaman Belajar </button> <button onclick="showMenu('asesmen')" class="nav-btn w-full text-white text-left px-4 py-3 rounded-xl flex items-center gap-3 text-sm font-medium" id="btn-asesmen"> <span>✅</span> Asesmen </button> <button onclick="showMenu('tandatangan')" class="nav-btn w-full text-white text-left px-4 py-3 rounded-xl flex items-center gap-3 text-sm font-medium" id="btn-tandatangan"> <span>✍️</span> Tanda Tangan </button> <button onclick="showMenu('hasil')" class="nav-btn w-full text-white text-left px-4 py-3 rounded-xl flex items-center gap-3 text-sm font-medium" id="btn-hasil"> <span>📄</span> Hasil &amp; Cetak </button>
+     </nav><button onclick="logout()" class="mt-4 w-full bg-gray-100 hover:bg-gray-200 text-gray-700 px-4 py-3 rounded-xl text-sm font-medium transition-all"> 🚪 Keluar </button>
+    </aside><!-- Main Content -->
+    <main class="flex-1 p-6 overflow-auto"><!-- Menu Identitas -->
+     <section id="menu-identitas" class="menu-section">
+      <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center gap-2">📋 Identitas</h2>
+      <div class="bg-white rounded-2xl card-shadow p-6 space-y-4">
+       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div><label class="block text-sm font-medium text-gray-700 mb-1">Satuan Pendidikan</label> <select id="satuan" class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:border-blue-500"> <option value="">Pilih Satuan Pendidikan</option> <option value="MIN 3 BANDAR LAMPUNG">MIN 3 BANDAR LAMPUNG</option> <option value="MIN 8 BANDAR LAMPUNG">MIN 8 BANDAR LAMPUNG</option> </select>
+        </div>
+        <div><label class="block text-sm font-medium text-gray-700 mb-1">Mata Pelajaran</label> <select id="mapel" class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:border-blue-500"> <option value="">Pilih Mata Pelajaran</option> <option>Alquran Hadist</option> <option>Akidah Akhlak</option> <option>Fiqih</option> <option>SKI</option> <option>Bahasa Arab</option> <option>Matematika</option> <option>Bahasa Indonesia</option> <option>Pendidikan Pancasila</option> <option>IPAS</option> <option>PJOK</option> <option>SBK</option> <option>Bahasa Inggris</option> <option>Bahasa Lampung</option> </select>
+        </div>
+        <div><label class="block text-sm font-medium text-gray-700 mb-1">Fase</label> <select id="fase" class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:border-blue-500"> <option value="">Pilih Fase</option> <option>A</option> <option>B</option> <option>C</option> </select>
+        </div>
+        <div><label class="block text-sm font-medium text-gray-700 mb-1">Alokasi Waktu</label> <select id="alokasi" class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:border-blue-500"> <option value="">Pilih Alokasi Waktu</option> <option>1 jam</option> <option>2 jam</option> <option>3 jam</option> <option>4 jam</option> </select>
+        </div>
+       </div>
+       <div><label class="block text-sm font-medium text-gray-700 mb-1">Tema KBC (Kurikulum Berbasis Cinta)</label> <select id="tema" class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:border-blue-500"> <option value="">Pilih Tema KBC</option> <option value="Cinta kepada Allah SWT (Hubbullah) - Menumbuhkan keimanan, rasa syukur, dan kecintaan yang mendalam kepada Sang Pencipta">Cinta kepada Allah SWT (Hubbullah)</option> <option value="Cinta kepada Rasulullah SAW (Hubburrasul) - Memahami dan meneladani akhlak mulia Nabi Muhammad SAW sebagai teladan kasih sayang">Cinta kepada Rasulullah SAW (Hubburrasul)</option> <option value="Cinta kepada Diri Sendiri (Hubbunnafs) - Menjaga dan merawat diri sendiri, baik jiwa maupun raga serta mengembangkan akhlak terpuji">Cinta kepada Diri Sendiri (Hubbunnafs)</option> <option value="Cinta kepada Sesama (Hubbunnaas) - Memupuk empati, rasa persaudaraan dan adab kepada seluruh manusia tanpa memandang perbedaan">Cinta kepada Sesama (Hubbunnaas)</option> <option value="Cinta kepada Lingkungan (Hubbulbiah) - Menjaga dan merawat alam semesta serta menghindarinya dari kerusakan sebagai bentuk amanah">Cinta kepada Lingkungan (Hubbulbiah)</option> <option value="Cinta kepada Bangsa dan Negeri (Hubbulwathan) - Menumbuhkan nasionalisme, menghargai keberagaman, dan berkontribusi pada keutuhan serta kemajuan bangsa">Cinta kepada Bangsa dan Negeri (Hubbulwathan)</option> </select>
+       </div>
+       <div><label class="block text-sm font-medium text-gray-700 mb-1">Materi Insersi</label> <textarea id="insersi" rows="3" class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:border-blue-500" placeholder="Masukkan materi insersi..."></textarea>
+       </div><button onclick="showMenu('identifikasi')" class="nav-btn text-white px-6 py-3 rounded-xl font-medium"> Selanjutnya → </button>
+      </div>
+     </section><!-- Menu Identifikasi -->
+     <section id="menu-identifikasi" class="menu-section hidden">
+      <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center gap-2">🔍 Identifikasi</h2>
+      <div class="bg-white rounded-2xl card-shadow p-6 space-y-4">
+       <div><label class="block text-sm font-medium text-gray-700 mb-1">Identifikasi Kesiapan Murid</label> <select id="kesiapan" class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:border-blue-500"> <option value="">Pilih Kesiapan Murid</option> <option>Murid telah memiliki pengetahuan awal tentang materi</option> <option>Memiliki pemahaman dari pokok materi sebelumnya</option> <option>Memiliki minat yang besar</option> </select>
+       </div>
+       <div><label class="block text-sm font-medium text-gray-700 mb-1">Pengetahuan yang Ingin Dicapai</label> <textarea id="pengetahuan" rows="3" class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:border-blue-500" placeholder="Masukkan pengetahuan yang ingin dicapai..."></textarea>
+       </div>
+       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div><label class="block text-sm font-medium text-gray-700 mb-1">Relevansi dalam Kehidupan</label> <select id="relevansi" class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:border-blue-500"> <option value="">Pilih Relevansi</option> <option>Berkaitan dengan kegiatan keseharian</option> <option>Tidak berkaitan</option> </select>
+        </div>
+        <div><label class="block text-sm font-medium text-gray-700 mb-1">Tingkat Kesulitan</label> <select id="kesulitan" class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:border-blue-500"> <option value="">Pilih Tingkat Kesulitan</option> <option>Mudah</option> <option>Sedang</option> <option>Sulit</option> </select>
+        </div>
+       </div>
+       <div><label class="block text-sm font-medium text-gray-700 mb-1">Dimensi Profil Lulusan</label> <select id="dimensi" class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:border-blue-500"> <option value="">Pilih Dimensi Profil Lulusan</option> <option>Keimanan dan Ketakwaan terhadap Tuhan YME</option> <option>Kewargaan</option> <option>Penalaran Kritis</option> <option>Kreativitas</option> <option>Kolaborasi</option> <option>Kemandirian</option> <option>Kesehatan</option> <option>Komunikasi</option> </select>
+       </div>
+       <div class="flex gap-3"><button onclick="showMenu('identitas')" class="bg-gray-200 hover:bg-gray-300 text-gray-700 px-6 py-3 rounded-xl font-medium transition-all"> ← Sebelumnya </button> <button onclick="showMenu('desain')" class="nav-btn text-white px-6 py-3 rounded-xl font-medium"> Selanjutnya → </button>
+       </div>
+      </div>
+     </section><!-- Menu Desain Pembelajaran -->
+     <section id="menu-desain" class="menu-section hidden">
+      <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center gap-2">📐 Desain Pembelajaran</h2>
+      <div class="bg-white rounded-2xl card-shadow p-6 space-y-4">
+       <div><label class="block text-sm font-medium text-gray-700 mb-1">Capaian Pembelajaran</label> <textarea id="capaian" rows="3" class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:border-blue-500" placeholder="Masukkan capaian pembelajaran..."></textarea>
+       </div>
+       <div><label class="block text-sm font-medium text-gray-700 mb-1">Lintas Disiplin Ilmu</label> <textarea id="lintas" rows="2" class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:border-blue-500" placeholder="Masukkan lintas disiplin ilmu..."></textarea>
+       </div>
+       <div><label class="block text-sm font-medium text-gray-700 mb-1">Tujuan Pembelajaran</label> <textarea id="tujuan" rows="3" class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:border-blue-500" placeholder="Masukkan tujuan pembelajaran..."></textarea>
+       </div>
+       <div><label class="block text-sm font-medium text-gray-700 mb-1">Topik Pembelajaran</label> <textarea id="topik" rows="2" class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:border-blue-500" placeholder="Masukkan topik pembelajaran..."></textarea>
+       </div>
+       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div><label class="block text-sm font-medium text-gray-700 mb-1">Praktik Pedagogis</label> <select id="praktik" class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:border-blue-500"> <option value="">Pilih Praktik Pedagogis</option> <option>Pembelajaran Berbasis Proyek (PJBL)</option> <option>Studi Kasus dan Inkuiri (Inquiry-Based Learning)</option> <option>Pembelajaran STEM</option> <option>Diskusi Reflektif dan Jurnal</option> <option>Pembelajaran Berdiferensiasi</option> <option>Pemanfaatan Teknologi Digital (Blended Learning &amp; e-Portfolio)</option> <option>Asesmen Formatif (Assessment for/as Learning)</option> </select>
+        </div>
+        <div><label class="block text-sm font-medium text-gray-700 mb-1">Kemitraan Pembelajaran</label> <select id="kemitraan" class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:border-blue-500"> <option value="">Pilih Kemitraan</option> <option>Lingkungan Sekolah</option> <option>Lingkungan Luar Sekolah</option> <option>Masyarakat</option> </select>
+        </div>
+        <div><label class="block text-sm font-medium text-gray-700 mb-1">Lingkungan Pembelajaran</label> <select id="lingkungan" class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:border-blue-500"> <option value="">Pilih Lingkungan</option> <option>Lingkungan Sekolah</option> <option>Learning Management System (LMS)</option> </select>
+        </div>
+        <div><label class="block text-sm font-medium text-gray-700 mb-1">Pemanfaatan Digital</label> <select id="digital" class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:border-blue-500"> <option value="">Pilih Pemanfaatan Digital</option> <option>Perpustakaan Digital</option> <option>Forum Diskusi Daring</option> <option>Penilaian Daring</option> <option>Aplikasi Digital</option> </select>
+        </div>
+       </div>
+       <div class="flex gap-3"><button onclick="showMenu('identifikasi')" class="bg-gray-200 hover:bg-gray-300 text-gray-700 px-6 py-3 rounded-xl font-medium transition-all"> ← Sebelumnya </button> <button onclick="showMenu('pengalaman')" class="nav-btn text-white px-6 py-3 rounded-xl font-medium"> Selanjutnya → </button>
+       </div>
+      </div>
+     </section><!-- Menu Pengalaman Belajar -->
+     <section id="menu-pengalaman" class="menu-section hidden">
+      <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center gap-2">💡 Pengalaman Belajar</h2>
+      <div class="bg-white rounded-2xl card-shadow p-6 space-y-4">
+       <div class="bg-blue-50 rounded-xl p-4 border-l-4 border-blue-500">
+        <h3 class="font-semibold text-blue-800 mb-3">���� KEGIATAN AWAL</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+         <div><label class="block text-sm font-medium text-gray-700 mb-1">Prinsip Pembelajaran</label> <select id="prinsip" class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:border-blue-500"> <option value="">Pilih Prinsip</option> <option>Berkesadaran</option> <option>Bermakna</option> <option>Menggembirakan</option> </select>
+         </div>
+         <div><label class="block text-sm font-medium text-gray-700 mb-1">Pembuka Kegiatan</label> <select id="pembuka" class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:border-blue-500"> <option value="">Pilih Pembuka</option> <option>Orientasi yang bermakna</option> <option>Apersepsi yang kontekstual</option> <option>Motivasi yang menggembirakan</option> </select>
+         </div>
+        </div>
+       </div>
+       <div class="bg-green-50 rounded-xl p-4 border-l-4 border-green-500">
+        <h3 class="font-semibold text-green-800 mb-3">���� KEGIATAN INTI</h3>
+        <div class="space-y-4">
+         <div><label class="block text-sm font-medium text-gray-700 mb-1">Aktivitas Inti</label> <select id="inti" class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:border-blue-500"> <option value="">Pilih Aktivitas Inti</option> <option>Siswa aktif terlibat dalam pengalaman belajar, mendengarkan penjelasan materi pelajaran dan memahami, mengaplikasikan, merefleksi. Guru menerapkan prinsip pembelajaran berkesadaran, bermakna, menyenangkan dengan bertanya, memberikan latihan soal, diskusi kelas untuk mencapai tujuan pembelajaran</option> </select>
+         </div>
+         <div><label class="block text-sm font-medium text-gray-700 mb-1">Memahami</label> <select id="memahami" class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:border-blue-500"> <option value="">Pilih Pendekatan Memahami</option> <option>Berkesadaran</option> <option>Bermakna</option> <option>Menggembirakan</option> </select>
+         </div>
+         <div><label class="block text-sm font-medium text-gray-700 mb-1">Mengaplikasi</label> <textarea id="aplikasi" rows="2" class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:border-blue-500" placeholder="Masukkan kegiatan mengaplikasi..."></textarea>
+         </div>
+         <div><label class="block text-sm font-medium text-gray-700 mb-1">Refleksi</label> <textarea id="refleksi" rows="2" class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:border-blue-500" placeholder="Masukkan kegiatan refleksi..."></textarea>
+         </div>
+        </div>
+       </div>
+       <div class="bg-purple-50 rounded-xl p-4 border-l-4 border-purple-500">
+        <h3 class="font-semibold text-purple-800 mb-3">🌙 KEGIATAN PENUTUP</h3>
+        <div><label class="block text-sm font-medium text-gray-700 mb-1">Penutup</label> <select id="penutup" class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:border-blue-500"> <option value="">Pilih Kegiatan Penutup</option> <option>Memberikan umpan balik yang konstruktif</option> <option>Menyimpulkan pembelajaran bersama</option> <option>Memberikan penugasan lanjutan</option> <option>Refleksi bersama tentang pembelajaran hari ini</option> </select>
+        </div>
+       </div>
+       <div class="flex gap-3"><button onclick="showMenu('desain')" class="bg-gray-200 hover:bg-gray-300 text-gray-700 px-6 py-3 rounded-xl font-medium transition-all"> ← Sebelumnya </button> <button onclick="showMenu('asesmen')" class="nav-btn text-white px-6 py-3 rounded-xl font-medium"> Selanjutnya → </button>
+       </div>
+      </div>
+     </section><!-- Menu Asesmen -->
+     <section id="menu-asesmen" class="menu-section hidden">
+      <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center gap-2">✅ Asesmen</h2>
+      <div class="bg-white rounded-2xl card-shadow p-6 space-y-4">
+       <div><label class="block text-sm font-medium text-gray-700 mb-1">Asesmen Awal</label> <textarea id="asesmenAwal" rows="3" class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:border-blue-500" placeholder="Masukkan asesmen awal..."></textarea>
+       </div>
+       <div><label class="block text-sm font-medium text-gray-700 mb-1">Asesmen Proses Belajar</label> <select id="asesmenProses" class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:border-blue-500"> <option value="">Pilih Asesmen Proses</option> <option>Peta Konsep</option> <option>Presentasi</option> <option>Proyek</option> </select>
+       </div>
+       <div><label class="block text-sm font-medium text-gray-700 mb-1">Asesmen Akhir</label> <select id="asesmenAkhir" class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:border-blue-500"> <option value="">Pilih Asesmen Akhir</option> <option>Jurnal</option> <option>Tes Tertulis</option> <option>Tes Lisan</option> </select>
+       </div>
+       <div><label class="block text-sm font-medium text-gray-700 mb-1">Soal Asesmen</label> <textarea id="soalAsesmen" rows="4" class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:border-blue-500" placeholder="Masukkan soal asesmen..."></textarea>
+       </div>
+       <div class="bg-blue-50 p-4 rounded-xl"><label class="block text-sm font-medium text-gray-800 mb-3">📚 Media &amp; Sumber Belajar</label>
+        <div class="space-y-2"><label class="flex items-center gap-2 cursor-pointer"> <input type="checkbox" id="media-buku" class="media-checkbox" value="Buku"> <span class="text-gray-700">📖 Buku</span> </label> <label class="flex items-center gap-2 cursor-pointer"> <input type="checkbox" id="media-ppt" class="media-checkbox" value="PPT"> <span class="text-gray-700">📊 PPT (Power Point)</span> </label> <label class="flex items-center gap-2 cursor-pointer"> <input type="checkbox" id="media-laptop" class="media-checkbox" value="Laptop"> <span class="text-gray-700">💻 Laptop</span> </label> <label class="flex items-center gap-2 cursor-pointer"> <input type="checkbox" id="media-lcd" class="media-checkbox" value="LCD Proyektor"> <span class="text-gray-700">📽️ LCD Proyektor</span> </label> <label class="flex items-center gap-2 cursor-pointer"> <input type="checkbox" id="media-internet" class="media-checkbox" value="Internet"> <span class="text-gray-700">🌐 Internet</span> </label>
+        </div>
+       </div>
+       <div class="flex gap-3"><button onclick="showMenu('pengalaman')" class="bg-gray-200 hover:bg-gray-300 text-gray-700 px-6 py-3 rounded-xl font-medium transition-all"> ← Sebelumnya </button> <button onclick="showMenu('tandatangan')" class="nav-btn text-white px-6 py-3 rounded-xl font-medium"> Selanjutnya → </button>
+       </div>
+      </div>
+     </section><!-- Menu Tanda Tangan -->
+     <section id="menu-tandatangan" class="menu-section hidden">
+      <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center gap-2">✍️ Tanda Tangan</h2>
+      <div class="bg-white rounded-2xl card-shadow p-6 space-y-6">
+       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div><label class="block text-sm font-medium text-gray-700 mb-1">Tempat Dibuat</label> <input type="text" id="tempatDibuat" class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:border-blue-500" placeholder="Contoh: Bandar Lampung">
+        </div>
+        <div><label class="block text-sm font-medium text-gray-700 mb-1">Tanggal dan Tahun</label> <input type="date" id="tanggalDibuat" class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:border-blue-500">
+        </div>
+       </div>
+       <div class="bg-gradient-to-r from-blue-50 to-blue-100 p-6 rounded-2xl border-l-4 border-blue-500">
+        <h3 class="font-bold text-blue-800 mb-4 text-lg">👨‍🏫 Data Guru</h3>
+        <div><label class="block text-sm font-medium text-gray-700 mb-1">Nama Guru</label> <input type="text" id="namaGuru" class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:border-blue-500 mb-3" placeholder="Masukkan nama guru lengkap">
+        </div>
+        <div class="h-24 border-2 border-dashed border-blue-300 rounded-xl bg-white flex items-center justify-center"><span class="text-gray-400">Tanda Tangan Guru</span>
+        </div>
+       </div>
+       <div class="bg-gradient-to-r from-green-50 to-green-100 p-6 rounded-2xl border-l-4 border-green-500">
+        <h3 class="font-bold text-green-800 mb-4 text-lg">👔 Data Kepala Madrasah</h3>
+        <div><label class="block text-sm font-medium text-gray-700 mb-1">Nama Kepala Madrasah</label> <input type="text" id="namaKepala" class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:border-blue-500 mb-3" placeholder="Masukkan nama kepala madrasah">
+        </div>
+        <div class="h-24 border-2 border-dashed border-green-300 rounded-xl bg-white flex items-center justify-center"><span class="text-gray-400">Tanda Tangan Kepala Madrasah</span>
+        </div>
+       </div>
+       <div class="flex gap-3"><button onclick="showMenu('asesmen')" class="bg-gray-200 hover:bg-gray-300 text-gray-700 px-6 py-3 rounded-xl font-medium transition-all"> ← Sebelumnya </button> <button onclick="generateResult(); showMenu('hasil')" class="nav-btn text-white px-6 py-3 rounded-xl font-medium"> Generate Hasil → </button>
+       </div>
+      </div>
+     </section><!-- Menu Hasil & Cetak -->
+     <section id="menu-hasil" class="menu-section hidden">
+      <div class="flex justify-between items-center mb-6">
+       <h2 class="text-2xl font-bold text-gray-800 flex items-center gap-2">📄 Hasil Rencana Pembelajaran</h2><button onclick="printResult()" class="nav-btn text-white px-6 py-3 rounded-xl font-medium flex items-center gap-2"> 🖨️ Cetak </button>
+      </div>
+      <div id="resultContainer" class="bg-white rounded-2xl card-shadow p-8">
+       <div class="text-center text-gray-400 py-12"><span class="text-6xl">📝</span>
+        <p class="mt-4">Belum ada hasil. Silakan isi semua form terlebih dahulu.</p>
+       </div>
+      </div>
+      <div class="flex gap-3"><button onclick="showMenu('pengalaman')" class="bg-gray-200 hover:bg-gray-300 text-gray-700 px-6 py-3 rounded-xl font-medium transition-all"> ← Kembali ke Form </button>
+      </div>
+     </section>
+    </main>
+   </div>
+  </div><!-- Print Content -->
+  <div id="printContent" class="print-content"></div>
+  <script>
+    const defaultConfig = {
+      app_title: 'Rencana Pembelajaran Mendalam Berbasis Cinta',
+      primary_color: '#3b82f6',
+      secondary_color: '#10b981'
+    };
+    
+    let config = { ...defaultConfig };
+    
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange: async (newConfig) => {
+          config = { ...defaultConfig, ...newConfig };
+          const titleEl = document.getElementById('appTitle');
+          if (titleEl) titleEl.textContent = config.app_title || defaultConfig.app_title;
+        },
+        mapToCapabilities: (cfg) => ({
+          recolorables: [],
+          borderables: [],
+          fontEditable: undefined,
+          fontSizeable: undefined
+        }),
+        mapToEditPanelValues: (cfg) => new Map([
+          ['app_title', cfg.app_title || defaultConfig.app_title]
+        ])
+      });
+    }
+    
+    // Login functionality
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const username = document.getElementById('username').value;
+      const password = document.getElementById('password').value;
+      
+      if (username === 'admin' && password === 'min3balam') {
+        document.getElementById('loginPage').classList.add('hidden');
+        document.getElementById('dashboard').classList.remove('hidden');
+        showMenu('identitas');
+      } else {
+        document.getElementById('loginError').classList.remove('hidden');
+      }
+    });
+    
+    function logout() {
+      document.getElementById('dashboard').classList.add('hidden');
+      document.getElementById('loginPage').classList.remove('hidden');
+      document.getElementById('username').value = '';
+      document.getElementById('password').value = '';
+      document.getElementById('loginError').classList.add('hidden');
+    }
+    
+    function showMenu(menu) {
+      document.querySelectorAll('.menu-section').forEach(s => s.classList.add('hidden'));
+      document.getElementById('menu-' + menu).classList.remove('hidden');
+      
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      const btn = document.getElementById('btn-' + menu);
+      if (btn) btn.classList.add('active');
+    }
+    
+    function generateResult() {
+      const data = {
+        satuan: document.getElementById('satuan').value,
+        mapel: document.getElementById('mapel').value,
+        fase: document.getElementById('fase').value,
+        alokasi: document.getElementById('alokasi').value,
+        tema: document.getElementById('tema').value,
+        insersi: document.getElementById('insersi').value,
+        kesiapan: document.getElementById('kesiapan').value,
+        pengetahuan: document.getElementById('pengetahuan').value,
+        relevansi: document.getElementById('relevansi').value,
+        kesulitan: document.getElementById('kesulitan').value,
+        dimensi: document.getElementById('dimensi').value,
+        capaian: document.getElementById('capaian').value,
+        lintas: document.getElementById('lintas').value,
+        tujuan: document.getElementById('tujuan').value,
+        topik: document.getElementById('topik').value,
+        praktik: document.getElementById('praktik').value,
+        kemitraan: document.getElementById('kemitraan').value,
+        lingkungan: document.getElementById('lingkungan').value,
+        digital: document.getElementById('digital').value,
+        prinsip: document.getElementById('prinsip').value,
+        pembuka: document.getElementById('pembuka').value,
+        inti: document.getElementById('inti').value,
+        memahami: document.getElementById('memahami').value,
+        aplikasi: document.getElementById('aplikasi').value,
+        refleksi: document.getElementById('refleksi').value,
+        penutup: document.getElementById('penutup').value,
+        asesmenAwal: document.getElementById('asesmenAwal').value,
+        asesmenProses: document.getElementById('asesmenProses').value,
+        asesmenAkhir: document.getElementById('asesmenAkhir').value,
+        soalAsesmen: document.getElementById('soalAsesmen').value,
+        tempatDibuat: document.getElementById('tempatDibuat').value,
+        tanggalDibuat: document.getElementById('tanggalDibuat').value,
+        namaGuru: document.getElementById('namaGuru').value,
+        namaKepala: document.getElementById('namaKepala').value
+      };
+      
+      const mediaChecked = [];
+      document.querySelectorAll('.media-checkbox:checked').forEach(cb => {
+        mediaChecked.push(cb.value);
+      });
+      data.media = mediaChecked.join(', ') || '-';
+      
+      const resultHTML = `
+        <div class="space-y-6" id="printableResult">
+          <div class="text-center border-b pb-6">
+            <img src="https://iili.io/ftWlUPe.png" alt="Logo" class="w-20 h-20 mx-auto mb-3 object-contain" loading="lazy" onerror="this.style.background='linear-gradient(135deg, #3b82f6, #10b981)'; this.style.borderRadius='50%';">
+            <h1 class="text-2xl font-bold text-gray-800">RENCANA PEMBELAJARAN MENDALAM</h1>
+            <h2 class="text-xl font-semibold bg-gradient-to-r from-blue-600 to-green-500 bg-clip-text text-transparent">BERBASIS CINTA</h2>
+            <p class="text-gray-500 mt-2">${data.satuan || '-'}</p>
+          </div>
+          
+          <div class="grid grid-cols-2 gap-4 bg-gray-50 p-4 rounded-xl">
+            <div><span class="font-semibold text-gray-600">Mata Pelajaran:</span> ${data.mapel || '-'}</div>
+            <div><span class="font-semibold text-gray-600">Fase:</span> ${data.fase || '-'}</div>
+            <div><span class="font-semibold text-gray-600">Alokasi Waktu:</span> ${data.alokasi || '-'}</div>
+            <div><span class="font-semibold text-gray-600">Tingkat Kesulitan:</span> ${data.kesulitan || '-'}</div>
+          </div>
+          
+          <div class="bg-blue-50 p-4 rounded-xl border-l-4 border-blue-500">
+            <h3 class="font-bold text-blue-800 mb-2">💖 Tema KBC</h3>
+            <p class="text-gray-700">${data.tema || '-'}</p>
+          </div>
+          
+          <div class="bg-green-50 p-4 rounded-xl border-l-4 border-green-500">
+            <h3 class="font-bold text-green-800 mb-2">📚 Materi Insersi</h3>
+            <p class="text-gray-700">${data.insersi || '-'}</p>
+          </div>
+          
+          <div class="space-y-3">
+            <h3 class="font-bold text-gray-800 text-lg">🔍 IDENTIFIKASI</h3>
+            <div class="bg-white border rounded-xl p-4 space-y-2">
+              <p><span class="font-semibold">Kesiapan Murid:</span> ${data.kesiapan || '-'}</p>
+              <p><span class="font-semibold">Pengetahuan yang Dicapai:</span> ${data.pengetahuan || '-'}</p>
+              <p><span class="font-semibold">Relevansi:</span> ${data.relevansi || '-'}</p>
+              <p><span class="font-semibold">Dimensi Profil Lulusan:</span> ${data.dimensi || '-'}</p>
+            </div>
+          </div>
+          
+          <div class="space-y-3">
+            <h3 class="font-bold text-gray-800 text-lg">📐 DESAIN PEMBELAJARAN</h3>
+            <div class="bg-white border rounded-xl p-4 space-y-2">
+              <p><span class="font-semibold">Capaian Pembelajaran:</span> ${data.capaian || '-'}</p>
+              <p><span class="font-semibold">Lintas Disiplin Ilmu:</span> ${data.lintas || '-'}</p>
+              <p><span class="font-semibold">Tujuan Pembelajaran:</span> ${data.tujuan || '-'}</p>
+              <p><span class="font-semibold">Topik Pembelajaran:</span> ${data.topik || '-'}</p>
+              <p><span class="font-semibold">Praktik Pedagogis:</span> ${data.praktik || '-'}</p>
+              <p><span class="font-semibold">Kemitraan:</span> ${data.kemitraan || '-'}</p>
+              <p><span class="font-semibold">Lingkungan Pembelajaran:</span> ${data.lingkungan || '-'}</p>
+              <p><span class="font-semibold">Pemanfaatan Digital:</span> ${data.digital || '-'}</p>
+            </div>
+          </div>
+          
+          <div class="space-y-3">
+            <h3 class="font-bold text-gray-800 text-lg">💡 PENGALAMAN BELAJAR</h3>
+            
+            <div class="bg-blue-50 p-4 rounded-xl">
+              <h4 class="font-semibold text-blue-700 mb-2">🌅 Kegiatan Awal</h4>
+              <p><span class="font-medium">Prinsip:</span> ${data.prinsip || '-'}</p>
+              <p><span class="font-medium">Pembuka:</span> ${data.pembuka || '-'}</p>
+            </div>
+            
+            <div class="bg-green-50 p-4 rounded-xl">
+              <h4 class="font-semibold text-green-700 mb-2">🎯 Kegiatan Inti</h4>
+              <p><span class="font-medium">Aktivitas:</span> ${data.inti || '-'}</p>
+              <p><span class="font-medium">Memahami:</span> ${data.memahami || '-'}</p>
+              <p><span class="font-medium">Mengaplikasi:</span> ${data.aplikasi || '-'}</p>
+              <p><span class="font-medium">Refleksi:</span> ${data.refleksi || '-'}</p>
+            </div>
+            
+            <div class="bg-purple-50 p-4 rounded-xl">
+              <h4 class="font-semibold text-purple-700 mb-2">🌙 Kegiatan Penutup</h4>
+              <p>${data.penutup || '-'}</p>
+            </div>
+          </div>
+          
+          <div class="space-y-3">
+            <h3 class="font-bold text-gray-800 text-lg">✅ ASESMEN</h3>
+            <div class="bg-white border rounded-xl p-4 space-y-2">
+              <p><span class="font-semibold">Asesmen Awal:</span></p>
+              <p class="text-gray-700 ml-2">${data.asesmenAwal || '-'}</p>
+              <p><span class="font-semibold">Asesmen Proses Belajar:</span> ${data.asesmenProses || '-'}</p>
+              <p><span class="font-semibold">Asesmen Akhir:</span> ${data.asesmenAkhir || '-'}</p>
+              <p><span class="font-semibold">Soal Asesmen:</span></p>
+              <p class="text-gray-700 ml-2">${data.soalAsesmen || '-'}</p>
+              <p><span class="font-semibold">Media & Sumber Belajar:</span> ${data.media}</p>
+            </div>
+          </div>
+          
+          <div class="space-y-3 pt-4 border-t mt-6">
+            <h3 class="font-bold text-gray-800 text-lg">✍️ TANDA TANGAN</h3>
+            
+            <div class="grid grid-cols-2 gap-4 mt-6">
+              <div class="text-center">
+                <p class="text-sm text-gray-600 mb-12">Mengetahui,</p>
+                <div class="h-20"></div>
+                <p class="font-semibold text-gray-800 text-sm">${data.namaKepala || '(_____________)'}</p>
+                <p class="text-xs text-gray-600">Kepala Madrasah</p>
+              </div>
+              
+              <div class="text-center">
+                <p class="text-sm text-gray-600 mb-12">Tempat: ${data.tempatDibuat || '-'}</p>
+                <p class="text-sm text-gray-600 mb-3">Tanggal: ${data.tanggalDibuat ? new Date(data.tanggalDibuat).toLocaleDateString('id-ID') : '-'}</p>
+                <div class="h-20"></div>
+                <p class="font-semibold text-gray-800 text-sm">${data.namaGuru || '(_____________)'}</p>
+                <p class="text-xs text-gray-600">Guru Mata Pelajaran</p>
+              </div>
+            </div>
+          </div>
+          
+          <div class="text-center text-gray-400 text-sm pt-6 border-t mt-6">
+            <p>Dokumen ini dibuat menggunakan Aplikasi Rencana Pembelajaran Mendalam Berbasis Cinta</p>
+            <p>© ${new Date().getFullYear()} - ${data.satuan || 'MIN'}</p>
+          </div>
+      `;
+      
+      document.getElementById('resultContainer').innerHTML = resultHTML;
+      document.getElementById('printContent').innerHTML = resultHTML;
+    }
+    
+    function printResult() {
+      const printWindow = window.open('', '_blank');
+      const content = document.getElementById('printContent').innerHTML;
+      
+      printWindow.document.write(`
+        <!DOCTYPE html>
+        <html>
+        <head>
+          <title>Rencana Pembelajaran Mendalam Berbasis Cinta</title>
+          <script src="https://cdn.tailwindcss.com"><\/script>
+          <style>
+            body { font-family: 'Segoe UI', sans-serif; padding: 20px; }
+            @media print { body { padding: 0; } }
+          </style>
+        </head>
+        <body>
+          ${content}
+          <script>
+            setTimeout(() => { window.print(); }, 500);
+          <\/script>
+        </body>
+        </html>
+      `);
+      printWindow.document.close();
+    }
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9c882b19e666f906',t:'MTc3MDE4NzE0MC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
